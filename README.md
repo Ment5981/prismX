@@ -47,3 +47,13 @@ npm run dev
 - `POST /api/agent/chat` / `GET /api/agent/history`：AI 对话与历史
 - `POST /api/latex/compile`：LaTeX 编译返回 PDF Base64
 
+## 线上部署（Vercel + Railway）
+
+1. **Railway（后端）**：连接 GitHub 仓库，**Root Directory** 填 `backend`，用仓库内 `Dockerfile` 构建。环境变量见 `backend/README.md`（含 `CORS_ALLOW_ORIGIN`、MiniMax 等）。部署完成后复制公网 URL（如 `https://xxx.up.railway.app`）。
+
+2. **Vercel（前端）**：导入同一仓库，**Root Directory** 填 `frontend`。在 Environment Variables 中设置 **`VITE_API_BASE_URL`** = 上一步 Railway 的根地址（无末尾 `/`）。
+
+3. 回到 Railway，把 **`CORS_ALLOW_ORIGIN`** 设为 Vercel 域名（如 `https://你的项目.vercel.app`），Redeploy 后端。
+
+详见 `frontend/.env.example`。
+

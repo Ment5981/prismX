@@ -26,6 +26,7 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { toast } from "sonner";
+import { apiUrl } from "@/lib/apiBase";
 
 const chartTypes = [
   { name: "流程图 (Mermaid)", icon: BarChart3, value: "mermaid" },
@@ -63,7 +64,7 @@ export function FigureGenerator() {
     
     setIsGenerating(true);
     try {
-      const res = await fetch("/api/agent/chat", {
+      const res = await fetch(apiUrl("/api/agent/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

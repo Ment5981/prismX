@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { toast } from "sonner";
+import { apiUrl } from "@/lib/apiBase";
 
 const mockPapers = [
   {
@@ -82,7 +83,7 @@ export function PaperSearch() {
     if (!searchQuery.trim()) return;
     setIsSearching(true);
     try {
-      const res = await fetch("/api/papers/search", {
+      const res = await fetch(apiUrl("/api/papers/search"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q: searchQuery, limit: 10, source })
@@ -114,7 +115,7 @@ export function PaperSearch() {
 
   const fetchSavedPapers = async () => {
     try {
-      const res = await fetch("/api/papers/saved");
+      const res = await fetch(apiUrl("/api/papers/saved"));
       const data = await res.json();
       if (data.items) {
         setSavedPapersList(data.items);
@@ -135,7 +136,7 @@ export function PaperSearch() {
     }
 
     try {
-      const res = await fetch("/api/papers/save", {
+      const res = await fetch(apiUrl("/api/papers/save"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(paper)
@@ -156,7 +157,7 @@ export function PaperSearch() {
     if (analysisById[paperId]) return;
     setAnalyzingPaperId(paperId);
     try {
-      const res = await fetch("/api/papers/analyze", {
+      const res = await fetch(apiUrl("/api/papers/analyze"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: paper.title, abstract: paper.abstract }),

@@ -24,6 +24,7 @@ import {
 } from "../components/ui/select";
 import { Badge } from "../components/ui/badge";
 import { toast } from "sonner";
+import { apiUrl } from "@/lib/apiBase";
 
 const defaultLatexContent = `\\documentclass{article}
 \\usepackage[utf8]{inputenc}
@@ -93,7 +94,7 @@ export function LatexEditor() {
     const loadingToast = toast.loading("AI 正在思考中，请稍候...");
 
     try {
-      const res = await fetch("/api/agent/chat", {
+      const res = await fetch(apiUrl("/api/agent/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -141,7 +142,7 @@ export function LatexEditor() {
   const handleCompile = async () => {
     setIsCompiling(true);
     try {
-      const res = await fetch("/api/latex/compile", {
+      const res = await fetch(apiUrl("/api/latex/compile"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ tex: content, engine: "pdflatex" })

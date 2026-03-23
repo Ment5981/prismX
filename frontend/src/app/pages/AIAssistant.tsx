@@ -18,6 +18,7 @@ import { Badge } from "../components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { ScrollArea } from "../components/ui/scroll-area";
 import { toast } from "sonner";
+import { apiUrl } from "@/lib/apiBase";
 
 const promptTemplates = [
   {
@@ -61,7 +62,7 @@ export function AIAssistant() {
 
   const fetchHistory = async () => {
     try {
-      const res = await fetch("/api/agent/history");
+      const res = await fetch(apiUrl("/api/agent/history"));
       const data = await res.json();
       if (data.items && data.items.length > 0) {
         setMessages(data.items.map((item: any) => ({
@@ -90,7 +91,7 @@ export function AIAssistant() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/agent/chat", {
+      const res = await fetch(apiUrl("/api/agent/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
